@@ -331,7 +331,7 @@ public class AutomationTestingPractice extends BaseTest {
 			{
 				List<WebElement> list = driver.findElements(By.xpath("//div[@id='productsDiv']//child::div[@class='col-lg-3 col-md-3 col-sm-6 col-xs-6']//h3"));
 				
-//				WebElement book = driver.findElement(By.xpath("//div[@id='productsDiv']//child::div[@class='col-lg-3 col-md-3 col-sm-6 col-xs-6']//h3[text()='My First Question and Answer Book']"));
+				WebElement book = driver.findElement(By.xpath("//div[@id='productsDiv']//child::div[@class='col-lg-3 col-md-3 col-sm-6 col-xs-6']//h3[text()='My First Question and Answer Book']"));
 				for(WebElement li:list)
 				{
 					if(li.getText().equals("My First Question and Answer Book"))
@@ -344,12 +344,13 @@ public class AutomationTestingPractice extends BaseTest {
 				}
 				((JavascriptExecutor)getDriver()).executeScript("window.scrollBy(0,document.body.scrollHeight)");
 				
-				
+				JavascriptExecutor js = (JavascriptExecutor)driver;
+				js.executeScript("arguments[0].scrollIntoView(true);",book);
 			}
 
 		}
 		
-		
+	
 		
 //		System.out.println(items.getText());
 //		String text = items.getText();
